@@ -1,0 +1,3084 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dreamcore" data-wallpaper="dreamcore">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0620" />
+  <meta name="description" content="DugiOS v0.2 — a dreamcore Y2K liquid-glass web OS for your 24-day sprint." />
+  <title>DugiOS v0.2 · 24-Day Sprint</title>
+<style>
+/* =========================================================
+   DugiOS v0.2 — Dreamcore Y2K · Liquid Glass
+   Sections: tokens · base · background · statusbar · stickers
+             widgets · dock · windows · apps · motion/a11y
+   ========================================================= */
+
+/* ---------- 1. Theme tokens ---------- */
+:root,
+html[data-theme="dreamcore"] {
+  color-scheme: dark;
+  --font-sans: "Space Grotesk", "Outfit", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, "Roboto Mono", monospace;
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --radius-sm: 14px;
+  --ease-pop: cubic-bezier(.22, 1, .36, 1);
+
+  --bg-0: #070316;
+  --bg-1: #150a36;
+  --bg-2: #2b0f4d;
+  --ink: #f7f1ff;
+  --ink-soft: rgba(247, 241, 255, .72);
+  --ink-faint: rgba(247, 241, 255, .48);
+  --accent: #ff5fd2;
+  --accent-2: #5ef2ff;
+  --accent-3: #a78bfa;
+  --accent-4: #ffd166;
+  --accent-a: rgba(255, 95, 210, .24);
+  --accent2-a: rgba(94, 242, 255, .18);
+  --accent3-a: rgba(167, 139, 250, .24);
+  --glass: rgba(28, 16, 64, .52);
+  --glass-strong: rgba(30, 18, 68, .72);
+  --glass-border: rgba(255, 255, 255, .16);
+  --glass-hi: rgba(255, 255, 255, .26);
+  --glass-sheen: linear-gradient(140deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, 0) 68%, rgba(255, 255, 255, .06));
+  --line: rgba(255, 255, 255, .09);
+  --field-bg: rgba(8, 4, 26, .42);
+  --btn-bg: rgba(255, 255, 255, .08);
+  --pill-bg: rgba(18, 10, 46, .56);
+  --dock-bg: rgba(18, 10, 46, .56);
+  --progress-track: rgba(255, 255, 255, .1);
+  --shadow: 0 24px 60px rgba(2, 0, 16, .55), 0 2px 8px rgba(2, 0, 16, .35);
+  --dot: rgba(255, 255, 255, .1);
+  --scan: rgba(255, 255, 255, .028);
+  --vignette: rgba(2, 0, 14, .6);
+  --orb-opacity: .95;
+  --orb-blend: screen;
+  --orb-pink: rgba(255, 79, 216, .6);
+  --orb-cyan: rgba(79, 240, 255, .5);
+  --orb-violet: rgba(139, 92, 255, .62);
+  --orb-gold: rgba(255, 196, 120, .38);
+  --orb-mint: rgba(120, 255, 214, .32);
+  --sheen-text: linear-gradient(120deg, #fff 0%, #ffd6f5 30%, #b9f8ff 65%, #e3d4ff 100%);
+}
+
+html[data-theme="y2k"] {
+  color-scheme: light;
+  --bg-0: #ffe9f6;
+  --bg-1: #e4ecff;
+  --bg-2: #fff3dd;
+  --ink: #35205f;
+  --ink-soft: rgba(53, 32, 95, .74);
+  --ink-faint: rgba(53, 32, 95, .52);
+  --accent: #ff5fb8;
+  --accent-2: #4fc9ff;
+  --accent-3: #8f6bff;
+  --accent-4: #ffb74a;
+  --accent-a: rgba(255, 95, 184, .2);
+  --accent2-a: rgba(79, 201, 255, .22);
+  --accent3-a: rgba(143, 107, 255, .2);
+  --glass: rgba(255, 255, 255, .52);
+  --glass-strong: rgba(255, 255, 255, .74);
+  --glass-border: rgba(255, 255, 255, .85);
+  --glass-hi: rgba(255, 255, 255, .95);
+  --glass-sheen: linear-gradient(140deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, 0) 68%, rgba(255, 255, 255, .35));
+  --line: rgba(70, 40, 130, .1);
+  --field-bg: rgba(255, 255, 255, .62);
+  --btn-bg: rgba(255, 255, 255, .55);
+  --pill-bg: rgba(255, 255, 255, .58);
+  --dock-bg: rgba(255, 255, 255, .58);
+  --progress-track: rgba(88, 52, 150, .12);
+  --shadow: 0 22px 50px rgba(128, 92, 190, .26), 0 2px 8px rgba(128, 92, 190, .14);
+  --dot: rgba(104, 66, 170, .18);
+  --scan: rgba(88, 58, 148, .045);
+  --vignette: rgba(164, 120, 214, .22);
+  --orb-opacity: .9;
+  --orb-blend: normal;
+  --orb-pink: rgba(255, 150, 214, .85);
+  --orb-cyan: rgba(140, 225, 255, .85);
+  --orb-violet: rgba(180, 155, 255, .72);
+  --orb-gold: rgba(255, 222, 150, .85);
+  --orb-mint: rgba(160, 255, 225, .75);
+  --sheen-text: linear-gradient(120deg, #ff4fb0 0%, #8f6bff 52%, #2fb8f0 100%);
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--bg-0);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  transition: color .45s ease, background-color .45s ease;
+}
+
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+button:focus:not(:focus-visible) { outline: none; }
+p { margin: 0; }
+.svg-defs { position: absolute; pointer-events: none; }
+
+.shell {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+}
+
+/* ---------- 3. Background: orbs, grid, scanlines ---------- */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--w-bg, linear-gradient(160deg, var(--bg-0) 0%, var(--bg-1) 48%, var(--bg-2) 100%));
+  transition: background .5s ease;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(44px);
+  opacity: var(--w-orb-opacity, var(--orb-opacity));
+  mix-blend-mode: var(--w-orb-blend, var(--orb-blend));
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity .5s ease;
+}
+.orb--1 {
+  width: 64vmax; height: 64vmax; top: -26vmax; left: -24vmax;
+  background: radial-gradient(circle at 50% 50%, var(--w-orb-pink, var(--orb-pink)) 0%, transparent 68%);
+  animation: drift-a 19s ease-in-out infinite alternate;
+}
+.orb--2 {
+  width: 58vmax; height: 58vmax; top: -14vmax; right: -26vmax;
+  background: radial-gradient(circle at 50% 50%, var(--w-orb-cyan, var(--orb-cyan)) 0%, transparent 68%);
+  animation: drift-b 23s ease-in-out infinite alternate;
+}
+.orb--3 {
+  width: 66vmax; height: 66vmax; bottom: -30vmax; left: -18vmax;
+  background: radial-gradient(circle at 50% 50%, var(--w-orb-violet, var(--orb-violet)) 0%, transparent 68%);
+  animation: drift-b 26s ease-in-out infinite alternate-reverse;
+}
+.orb--4 {
+  width: 54vmax; height: 54vmax; bottom: -22vmax; right: -20vmax;
+  background: radial-gradient(circle at 50% 50%, var(--w-orb-gold, var(--orb-gold)) 0%, transparent 68%);
+  animation: drift-a 21s ease-in-out infinite alternate-reverse;
+}
+.orb--5 {
+  width: 42vmax; height: 42vmax; top: 26%; left: 32%;
+  background: radial-gradient(circle at 50% 50%, var(--w-orb-mint, var(--orb-mint)) 0%, transparent 66%);
+  opacity: calc(var(--w-orb-opacity, var(--orb-opacity)) * .6);
+  animation: drift-c 17s ease-in-out infinite alternate;
+}
+
+.bg__grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--w-dot, var(--dot)) 1.1px, transparent 1.3px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 28%, transparent 88%);
+  mask-image: radial-gradient(ellipse at 50% 45%, #000 28%, transparent 88%);
+}
+.bg__scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, var(--w-scan, var(--scan)) 0 1px, transparent 1px 3px);
+}
+.bg__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 42%, transparent 48%, var(--w-vignette, var(--vignette)) 100%);
+  transition: background .5s ease;
+}
+
+/* ---------- 4. Status pill bar ---------- */
+.statusbar {
+  position: relative;
+  z-index: 30;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 10px 8px;
+}
+.statusbar__group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--pill-bg);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  white-space: nowrap;
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 8px 22px rgba(0, 0, 0, .16);
+  transition: transform .2s var(--ease-pop), background .3s ease, border-color .3s ease;
+}
+.pill--brand { letter-spacing: .03em; }
+.pill__strong { font-weight: 800; letter-spacing: .06em; }
+.pill__soft { color: var(--ink-soft); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0; }
+
+.led {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 10px var(--accent-2), 0 0 0 3px var(--accent2-a);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.pill--sprint {
+  background: linear-gradient(135deg, var(--accent-a), var(--accent3-a) 55%, var(--accent2-a));
+  border-color: var(--glass-border);
+  letter-spacing: .07em;
+  font-weight: 700;
+}
+.pill__bolt { font-size: 12px; line-height: 1; }
+.pill__short { display: inline; }
+.pill__long { display: none; }
+
+.pill--clock { padding: 0 10px; gap: 8px; }
+.clock__date { display: none; color: var(--ink-soft); font-size: 10.5px; font-weight: 600; letter-spacing: .04em; }
+.clock__time {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  min-width: 8ch;
+  text-align: center;
+}
+
+.pill--theme {
+  width: 36px;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform .25s var(--ease-pop), background .3s ease;
+}
+.pill--theme:active { transform: scale(.9) rotate(-18deg); }
+.theme-ico { display: grid; place-items: center; }
+.theme-ico svg { width: 17px; height: 17px; display: block; }
+.theme-ico .ico-sun { display: none; }
+html[data-theme="dreamcore"] .theme-ico .ico-sun { display: block; }
+html[data-theme="dreamcore"] .theme-ico .ico-moon { display: none; }
+
+@media (max-width: 400px) {
+  .pill__bolt { display: none; }
+  .statusbar__group { gap: 5px; }
+  .statusbar { padding-left: 8px; padding-right: 8px; }
+}
+@media (max-width: 340px) {
+  .pill__soft { display: none; }
+}
+
+@media (min-width: 470px) {
+  .statusbar { padding-left: 14px; padding-right: 14px; }
+  .statusbar__group { gap: 8px; }
+  .pill { padding: 0 14px; font-size: 12px; height: 38px; }
+  .pill--theme { width: 38px; padding: 0; }
+  .pill--clock { padding: 0 14px; }
+  .pill__short { display: none; }
+  .pill__long { display: inline; }
+  .clock__date { display: inline; }
+  .clock__time { font-size: 13px; }
+}
+
+/* ---------- 5. Floating Y2K stickers ---------- */
+.desktop {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.stickers { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+
+.sticker {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(255, 255, 255, .62);
+  color: #2b0b3f;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 4px 0 rgba(22, 6, 48, .22), 0 10px 22px rgba(12, 2, 36, .28), inset 0 1px 0 rgba(255, 255, 255, .75);
+  transform: rotate(var(--rot, 0deg));
+  animation: bob 6s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.sticker--1 { top: 12px; left: 10px; --rot: -6deg; background: linear-gradient(135deg, #ffd0ee, #ff9ed8); }
+.sticker--2 { top: 16px; right: 10px; --rot: 6deg; background: linear-gradient(135deg, #c9f6ff, #82e6ff); animation-delay: -1.4s; }
+.sticker--3 { bottom: 14px; left: 12px; --rot: 5deg; background: linear-gradient(135deg, #fff3b8, #ffd166); animation-delay: -2.6s; }
+.sticker--4 { bottom: 18px; right: 10px; --rot: -6deg; background: linear-gradient(135deg, #e2d6ff, #b9a2ff); animation-delay: -3.5s; }
+.sticker--5 { top: 22%; left: 3%; --rot: -9deg; background: linear-gradient(135deg, #d6fff1, #8ef3d6); animation-delay: -1.9s; display: none; }
+.sticker--6 { bottom: 28%; right: 3%; --rot: 8deg; background: linear-gradient(135deg, #ffe0cf, #ffb38a); animation-delay: -4.2s; display: none; }
+
+@media (min-width: 780px) and (min-height: 560px) {
+  .sticker--5, .sticker--6 { display: inline-flex; }
+  .sticker--1 { top: 26px; left: 26px; }
+  .sticker--2 { top: 30px; right: 26px; }
+  .sticker--3 { bottom: 28px; left: 28px; }
+  .sticker--4 { bottom: 30px; right: 28px; }
+  .sticker { font-size: 11.5px; padding: 7px 13px; }
+}
+
+/* ---------- 6. Glass material + widgets ---------- */
+.glass {
+  position: relative;
+  background: var(--glass-sheen), var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 rgba(255, 255, 255, .05);
+  transition: background .4s ease, border-color .4s ease, box-shadow .4s ease;
+}
+
+.widgets {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 46px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  pointer-events: none;
+  -webkit-overflow-scrolling: touch;
+}
+.widgets::-webkit-scrollbar { display: none; }
+.widgets::before,
+.widgets::after {
+  content: "";
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.widget {
+  flex: 0 0 auto;
+  width: min(360px, 100%);
+  padding: 16px 18px 15px;
+  pointer-events: auto;
+}
+.widget + .widget { margin-top: 14px; }
+
+.widget__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.widget__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+.dot--pink { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.dot--cyan { background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-a);
+  border: 1px solid var(--glass-border);
+  color: var(--ink);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
+.badge--live { background: var(--accent2-a); }
+.live-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+/* Goal tracker widget */
+.goal__amount {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  line-height: 1;
+  margin-bottom: 9px;
+}
+.goal__currency {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent-3);
+  transform: translateY(-2px);
+}
+.goal__value {
+  font-size: clamp(36px, 10vw, 46px);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  background: var(--sheen-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 18px var(--accent3-a));
+}
+.goal__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.goal__label { color: var(--ink-soft); }
+.goal__pct { color: var(--ink); font-family: var(--font-mono); font-size: 11px; font-weight: 700; }
+
+.progress {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--progress-track);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .22);
+  overflow: hidden;
+}
+.progress--lg { height: 14px; margin: 14px 0 14px; }
+.progress__fill {
+  --p: 0.0417;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--p) * 100%);
+  min-width: 12px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-3) 52%, var(--accent-2));
+  box-shadow: 0 0 16px var(--accent-a), inset 0 1px 0 rgba(255, 255, 255, .45);
+  overflow: hidden;
+  transition: width .8s var(--ease-pop);
+}
+.progress__fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .6), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 2.8s ease-in-out infinite;
+}
+.goal__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-faint);
+}
+
+/* Now playing widget */
+.fm {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.disc {
+  position: relative;
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #ff5fd2, #ffd166, #5ef2ff, #a78bfa, #ff5fd2);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .3), inset 0 0 0 1px rgba(255, 255, 255, .4);
+  animation: spin 5.5s linear infinite;
+  animation-play-state: paused;
+}
+.disc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 34%, rgba(8, 2, 24, .32) 62%, rgba(8, 2, 24, .5) 100%),
+    repeating-radial-gradient(circle, transparent 0 2px, rgba(8, 2, 24, .24) 2px 3px, transparent 3px 4.5px);
+}
+.disc__label {
+  position: absolute;
+  inset: 35%;
+  z-index: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #e0d2ff 45%, #8f7bff);
+  border: 1px solid rgba(255, 255, 255, .7);
+  box-shadow: inset 0 0 0 2px rgba(30, 10, 70, .32);
+}
+.disc--lg { width: 92px; height: 92px; }
+.disc--lg .disc__label { inset: 36%; }
+[data-fm-root].is-playing .disc { animation-play-state: running; }
+
+.fm__info { flex: 1 1 auto; min-width: 0; }
+.fm__station {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  line-height: 1.2;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fm__track {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fm__controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.fm__controls--center { justify-content: center; gap: 14px; margin: 14px 0 12px; }
+
+.iconbtn {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--btn-bg);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 6px 14px rgba(0, 0, 0, .18);
+  transition: transform .16s var(--ease-pop), background .25s ease;
+}
+.iconbtn:active { transform: scale(.9); }
+.iconbtn--primary {
+  background: linear-gradient(140deg, var(--accent), var(--accent-3));
+  border-color: rgba(255, 255, 255, .45);
+  color: #fff;
+}
+.iconbtn--lg { width: 52px; height: 52px; }
+.iconbtn--lg .ico { width: 22px; height: 22px; }
+.ico { display: block; width: 18px; height: 18px; }
+
+[data-fm-root] .ico-pause { display: none; }
+[data-fm-root].is-playing .ico-play { display: none; }
+[data-fm-root].is-playing .ico-pause { display: block; }
+
+.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 13px;
+  margin-top: 5px;
+}
+.eq span {
+  width: 3px;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(to top, var(--accent-3), var(--accent-2));
+  transform-origin: bottom;
+  transform: scaleY(.35);
+  animation: eq-bounce .9s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.eq span:nth-child(1) { height: 55%; animation-duration: .8s; animation-delay: -.2s; }
+.eq span:nth-child(2) { height: 90%; animation-duration: 1.05s; animation-delay: -.5s; }
+.eq span:nth-child(3) { height: 70%; animation-duration: .7s; animation-delay: -.1s; }
+.eq span:nth-child(4) { height: 100%; animation-duration: .95s; animation-delay: -.35s; }
+.eq span:nth-child(5) { height: 60%; animation-duration: .85s; animation-delay: -.6s; }
+[data-fm-root].is-playing .eq span { animation-play-state: running; }
+
+/* ---------- 7. Dock ---------- */
+.dock {
+  position: relative;
+  z-index: 25;
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  padding: 6px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+}
+.dock__inner {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 28px;
+  border: 1px solid var(--glass-border);
+  background: var(--dock-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--glass-hi);
+  transition: background .4s ease, border-color .4s ease;
+}
+.dock__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 64px;
+  padding: 6px 2px 5px;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--ink-soft);
+  transition: background .22s ease, color .22s ease, transform .16s var(--ease-pop);
+}
+.dock__item:hover { background: var(--btn-bg); color: var(--ink); }
+.dock__item:active { transform: scale(.93); }
+.dock__icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  color: #2b0b3f;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -2px 0 rgba(40, 10, 70, .14), 0 6px 14px rgba(10, 2, 30, .24);
+  transition: transform .2s var(--ease-pop), box-shadow .25s ease;
+}
+.dock__icon svg { width: 22px; height: 22px; display: block; }
+.dock__icon--notes { background: linear-gradient(140deg, #ffe08a, #ff9fd0); }
+.dock__icon--fm { background: linear-gradient(140deg, #ffb3e6, #b79cff); }
+.dock__icon--sprint { background: linear-gradient(140deg, #a8f0ff, #8ea6ff); }
+.dock__icon--about { background: linear-gradient(140deg, #d9c8ff, #ffc2e2); }
+.dock__label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1.1;
+}
+.dock__item.is-open { color: var(--ink); }
+.dock__item.is-open .dock__icon {
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 0 0 2px var(--accent-2), 0 8px 18px rgba(10, 2, 30, .3);
+}
+.dock__item.is-open::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 8px var(--accent-2);
+}
+
+@media (max-width: 340px) {
+  .dock__item { width: 58px; }
+  .dock__icon { width: 38px; height: 38px; border-radius: 12px; }
+  .pill { height: 34px; padding: 0 9px; }
+  .pill--theme { width: 34px; padding: 0; }
+  .clock__time { font-size: 11.5px; }
+}
+
+/* ---------- 8. Windows ---------- */
+.windows {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.window {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(392px, calc(100% - 16px));
+  max-height: 100%;
+  pointer-events: auto;
+  border-radius: 26px;
+  animation: win-in .28s var(--ease-pop);
+  will-change: left, top;
+}
+.window.is-minimized { display: none; }
+.window.is-dragging {
+  animation: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.window.is-dragging .window__bar { cursor: grabbing; }
+.window.is-focused {
+  border-color: var(--glass-border);
+  box-shadow: var(--shadow), 0 0 0 1px var(--accent3-a), inset 0 1px 0 var(--glass-hi);
+}
+.window[data-app="notes"] { height: min(440px, 100%); }
+.window[data-app="fm"] { height: min(560px, 100%); }
+
+.window__bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px 9px 16px;
+  border-bottom: 1px solid var(--line);
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.window__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.window__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.window__dot {
+  flex: 0 0 auto;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+.window[data-app="fm"] .window__dot { background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); }
+.window[data-app="sprint"] .window__dot { background: var(--accent-3); box-shadow: 0 0 10px var(--accent-3); }
+.window[data-app="about"] .window__dot { background: var(--accent-4); box-shadow: 0 0 10px var(--accent-4); }
+
+.window__actions { display: flex; gap: 5px; flex: 0 0 auto; }
+.winbtn {
+  display: grid;
+  place-items: center;
+  width: 32px; height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--btn-bg);
+  color: var(--ink-soft);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform .15s var(--ease-pop), background .2s ease, color .2s ease;
+}
+.winbtn:hover { color: var(--ink); background: var(--glass-hi); }
+.winbtn:active { transform: scale(.9); }
+.winbtn--close { background: rgba(255, 95, 140, .24); color: var(--ink); }
+.winbtn--close:hover { background: rgba(255, 95, 140, .4); }
+
+.window__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px 16px 16px;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--glass-hi) transparent;
+}
+.app { min-height: 0; }
+
+/* ---------- 9a. Notes app ---------- */
+.app--notes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+}
+.notes__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.notes__status { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notes__count { flex: 0 0 auto; font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-faint); }
+.notes__area {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 120px;
+  padding: 12px 14px;
+  resize: none;
+  border-radius: 18px;
+  border: 1px solid var(--glass-border);
+  background: var(--field-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.55;
+  box-shadow: inset 0 1px 6px rgba(0, 0, 0, .18);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.notes__area::placeholder { color: var(--ink-faint); }
+.notes__area:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-a), inset 0 1px 6px rgba(0, 0, 0, .18);
+}
+.notes__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.notes__hint { font-size: 10.5px; font-weight: 600; color: var(--ink-faint); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--btn-bg);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  box-shadow: inset 0 1px 0 var(--glass-hi);
+  transition: transform .15s var(--ease-pop), background .2s ease, color .2s ease;
+}
+.btn:active { transform: scale(.95); }
+.btn--ghost { background: var(--btn-bg); color: var(--ink-soft); }
+.btn--ghost:hover { color: var(--ink); }
+.btn.is-confirm {
+  background: rgba(255, 95, 140, .3);
+  color: var(--ink);
+  border-color: rgba(255, 120, 160, .55);
+}
+
+/* ---------- 9b. Dreamcore FM app ---------- */
+.app--fm { display: flex; flex-direction: column; }
+.fm-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.fm-hero__text { flex: 1 1 auto; min-width: 0; }
+.fm__kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  color: var(--ink-faint);
+  margin-bottom: 4px;
+}
+.fm__title {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+  background: var(--sheen-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fm__meta { margin-top: 3px; font-size: 11.5px; font-weight: 600; color: var(--ink-soft); }
+
+.viz {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 54px;
+  padding: 9px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  background: var(--field-bg);
+  overflow: hidden;
+}
+.viz span {
+  flex: 1 1 0;
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(to top, var(--accent), var(--accent-3) 55%, var(--accent-2));
+  opacity: .5;
+  transform-origin: bottom;
+  transform: scaleY(.22);
+  animation: eq-bounce 1s ease-in-out infinite alternate;
+  animation-play-state: paused;
+  transition: opacity .3s ease;
+}
+.viz span:nth-child(5n+1) { animation-duration: 1.15s; animation-delay: -.2s; }
+.viz span:nth-child(5n+2) { animation-duration: .8s; animation-delay: -.55s; }
+.viz span:nth-child(5n+3) { animation-duration: 1.3s; animation-delay: -.1s; }
+.viz span:nth-child(5n+4) { animation-duration: .95s; animation-delay: -.7s; }
+.viz span:nth-child(5n) { animation-duration: 1.05s; animation-delay: -.4s; }
+.viz span:nth-child(3n) { animation-duration: .72s; }
+.viz span:nth-child(4n+1) { animation-duration: 1.22s; }
+[data-fm-root].is-playing .viz span { animation-play-state: running; opacity: .92; }
+
+.tracklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.track {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-soft);
+  text-align: left;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.track:hover { background: var(--btn-bg); color: var(--ink); }
+.track.is-active {
+  background: var(--accent-a);
+  border-color: var(--glass-border);
+  color: var(--ink);
+}
+.track__num {
+  flex: 0 0 auto;
+  width: 18px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  opacity: .6;
+}
+.track__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.track__meta {
+  flex: 0 0 auto;
+  font-size: 10px;
+  font-weight: 600;
+  opacity: .62;
+  white-space: nowrap;
+}
+.track.is-active .track__meta::after { content: " ♪"; }
+.fm__foot {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--ink-faint);
+}
+
+/* ---------- 9c. Sprint window ---------- */
+.app--sprint { display: flex; flex-direction: column; }
+.sprint__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sprint__kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  color: var(--ink-faint);
+  margin-bottom: 4px;
+}
+.sprint__amount {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  line-height: 1;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  background: var(--sheen-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.sprint__amount .goal__currency { font-size: 22px; color: var(--accent-3); }
+.sprint__sub {
+  margin-top: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.daygrid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.day {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--btn-bg);
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.day.is-done {
+  color: var(--ink);
+  background: var(--accent3-a);
+  border-color: var(--glass-border);
+}
+.day.is-current {
+  color: #fff;
+  background: linear-gradient(140deg, var(--accent), var(--accent-3));
+  border-color: rgba(255, 255, 255, .45);
+  box-shadow: 0 4px 14px var(--accent-a), inset 0 1px 0 rgba(255, 255, 255, .4);
+  transform: translateY(-1px);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 9px 9px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--btn-bg);
+}
+.stat__k {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+.stat__v {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.stat__v--accent {
+  background: var(--sheen-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- 9d. About window ---------- */
+.app--about { display: flex; flex-direction: column; gap: 13px; }
+.about__hero { display: flex; align-items: center; gap: 13px; }
+.about__logo {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 52px; height: 52px;
+  border-radius: 18px;
+  background: linear-gradient(140deg, var(--accent), var(--accent-3) 55%, var(--accent-2));
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  box-shadow: 0 10px 24px var(--accent-a), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+.about__title { font-size: 20px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+.about__title span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-3);
+  vertical-align: middle;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent3-a);
+  margin-left: 3px;
+}
+.about__sub { margin-top: 3px; font-size: 11.5px; font-weight: 600; color: var(--ink-soft); }
+.about__text { font-size: 13px; line-height: 1.55; color: var(--ink-soft); }
+.about__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.about__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--btn-bg);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.about__list li span { color: var(--accent-2); font-size: 9px; line-height: 1.9; }
+.about__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--accent-a);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  color: var(--ink);
+}
+.about__foot {
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--ink-faint);
+}
+
+/* ---------- 10. Motion ---------- */
+@keyframes drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(7vmax, 5vmax, 0) scale(1.12); }
+}
+@keyframes drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.08); }
+  to { transform: translate3d(-8vmax, 6vmax, 0) scale(.94); }
+}
+@keyframes drift-c {
+  from { transform: translate3d(-4vmax, 3vmax, 0) scale(.92); }
+  to { transform: translate3d(5vmax, -4vmax, 0) scale(1.1); }
+}
+@keyframes bob {
+  from { transform: rotate(var(--rot, 0deg)) translateY(0); }
+  to { transform: rotate(calc(var(--rot, 0deg) + 2deg)) translateY(-6px); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .45; transform: scale(.82); }
+}
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  55%, 100% { transform: translateX(100%); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes eq-bounce {
+  from { transform: scaleY(.18); }
+  to { transform: scaleY(1); }
+}
+@keyframes win-in {
+  from { opacity: 0; transform: translateY(10px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- 11. Accessibility & fallbacks ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .orb { animation: none; }
+  .sticker { animation: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .pill, .dock__inner { background-color: var(--glass-strong); }
+}
+
+/* ---------- 12. Games app (launcher + sandboxed viewer) ---------- */
+/* Dock sizing for five apps — layout only, theme colors untouched */
+.dock { padding-left: 6px; padding-right: 6px; }
+.dock__inner { gap: 3px; padding: 5px; }
+.dock__item { width: 60px; }
+.dock__icon--games { background: linear-gradient(140deg, #b6f5d6, #86dcff); }
+@media (max-width: 340px) {
+  .dock__inner { gap: 2px; }
+  .dock__item { width: 55px; }
+  .dock__icon { width: 36px; height: 36px; border-radius: 11px; }
+  .dock__label { font-size: 10px; }
+}
+@media (min-width: 420px) {
+  .dock { padding-left: 10px; padding-right: 10px; }
+  .dock__inner { gap: 4px; padding: 6px; }
+  .dock__item { width: 66px; }
+}
+
+.window[data-app="games"] {
+  height: min(620px, 78vh);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(18, 20, 34, 0.96) !important;
+  box-shadow: none !important;
+}
+.window[data-app="games"] iframe {
+  transform: translateZ(0);
+  will-change: transform;
+  background: #000;
+}
+
+.window[data-app="games"] .window__body { display: flex; overflow: hidden; }
+
+.app--games {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  min-height: 0;
+}
+
+.games__launch {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.game-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 9px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--btn-bg);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: inset 0 1px 0 var(--glass-hi);
+  transition: transform .16s var(--ease-pop), background .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.game-card:hover { background: var(--accent3-a); }
+.game-card:active { transform: scale(.97); }
+.game-card.is-active {
+  background: var(--accent-a);
+  border-color: var(--glass-border);
+  box-shadow: 0 6px 16px var(--accent-a), inset 0 1px 0 var(--glass-hi);
+}
+.game-card__badge {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  color: #2b0b3f;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -2px 0 rgba(40, 10, 70, .14), 0 4px 10px rgba(10, 2, 30, .22);
+}
+.game-card:nth-child(1) .game-card__badge { background: linear-gradient(140deg, #ffe08a, #ff9fd0); }
+.game-card:nth-child(2) .game-card__badge { background: linear-gradient(140deg, #c9f6ff, #8ea6ff); }
+.game-card__text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.game-card__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.game-card__tag {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .03em;
+  color: var(--ink-faint);
+}
+
+.games__bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.games__now {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.games__now .live-dot { flex: 0 0 auto; }
+.games__now-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.games__actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.games__reload { width: 32px; height: 32px; }
+.games__reload .ico { width: 15px; height: 15px; }
+.games__ext {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.games__ext.is-disabled {
+  opacity: .45;
+  pointer-events: none;
+}
+
+.games__stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 150px;
+  border-radius: 18px;
+  border: 1px solid var(--glass-border);
+  background: var(--field-bg);
+  box-shadow: inset 0 1px 6px rgba(0, 0, 0, .18);
+  overflow: hidden;
+}
+.games__empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink-faint);
+  transition: opacity .25s ease;
+}
+.games__empty strong { color: var(--ink-soft); font-weight: 800; }
+.games__empty-ico { width: 36px; height: 36px; color: var(--accent-3); opacity: .85; }
+.games__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+.games__stage.has-game .games__empty { opacity: 0; pointer-events: none; }
+.games__stage.has-game .games__frame { opacity: 1; visibility: visible; pointer-events: auto; }
+
+.games__hint {
+  flex: 0 0 auto;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--ink-faint);
+}
+
+/* ---------- 13. Wallpapers (scene only — data-theme still drives light/dark UI) ---------- */
+html[data-wallpaper="dreamcore"] {
+  --w-bg: linear-gradient(160deg, #070316 0%, #150a36 48%, #2b0f4d 100%);
+  --w-orb-pink: rgba(255, 79, 216, .6);
+  --w-orb-cyan: rgba(79, 240, 255, .5);
+  --w-orb-violet: rgba(139, 92, 255, .62);
+  --w-orb-gold: rgba(255, 196, 120, .38);
+  --w-orb-mint: rgba(120, 255, 214, .32);
+  --w-orb-opacity: .95;
+  --w-orb-blend: screen;
+  --w-dot: rgba(255, 255, 255, .1);
+  --w-scan: rgba(255, 255, 255, .028);
+  --w-vignette: rgba(2, 0, 14, .6);
+}
+html[data-wallpaper="y2k-chrome"] {
+  --w-bg: linear-gradient(150deg, #dbe6ff 0%, #f4efff 30%, #ffd9f0 58%, #d6f1ff 82%, #ffffff 100%);
+  --w-orb-pink: rgba(255, 140, 215, .72);
+  --w-orb-cyan: rgba(120, 225, 255, .75);
+  --w-orb-violet: rgba(170, 150, 255, .6);
+  --w-orb-gold: rgba(255, 225, 160, .78);
+  --w-orb-mint: rgba(160, 255, 235, .7);
+  --w-orb-opacity: .85;
+  --w-orb-blend: normal;
+  --w-dot: rgba(80, 90, 170, .17);
+  --w-scan: rgba(70, 80, 150, .05);
+  --w-vignette: rgba(120, 110, 190, .22);
+}
+html[data-wallpaper="liminal-fog"] {
+  --w-bg: linear-gradient(165deg, #1d2420 0%, #38423a 34%, #6a6f5e 66%, #9b9782 100%);
+  --w-orb-pink: rgba(224, 235, 160, .42);
+  --w-orb-cyan: rgba(150, 220, 205, .34);
+  --w-orb-violet: rgba(176, 156, 196, .32);
+  --w-orb-gold: rgba(245, 230, 190, .42);
+  --w-orb-mint: rgba(206, 224, 214, .32);
+  --w-orb-opacity: .8;
+  --w-orb-blend: screen;
+  --w-dot: rgba(240, 245, 225, .1);
+  --w-scan: rgba(240, 255, 220, .042);
+  --w-vignette: rgba(10, 14, 10, .62);
+}
+html[data-wallpaper="liquid-glass"] {
+  --w-bg: linear-gradient(150deg, #041826 0%, #0a3550 36%, #1c4d7a 64%, #54398a 100%);
+  --w-orb-pink: rgba(255, 130, 220, .44);
+  --w-orb-cyan: rgba(90, 235, 255, .55);
+  --w-orb-violet: rgba(150, 120, 255, .55);
+  --w-orb-gold: rgba(200, 240, 255, .4);
+  --w-orb-mint: rgba(90, 255, 210, .4);
+  --w-orb-opacity: .95;
+  --w-orb-blend: screen;
+  --w-dot: rgba(210, 245, 255, .12);
+  --w-scan: rgba(190, 235, 255, .035);
+  --w-vignette: rgba(2, 10, 24, .6);
+}
+html[data-wallpaper="custom"] {
+  --w-bg: linear-gradient(160deg, #070316 0%, #150a36 48%, #2b0f4d 100%);
+  --w-orb-pink: rgba(255, 79, 216, .55);
+  --w-orb-cyan: rgba(79, 240, 255, .45);
+  --w-orb-violet: rgba(139, 92, 255, .55);
+  --w-orb-gold: rgba(255, 196, 120, .35);
+  --w-orb-mint: rgba(120, 255, 214, .3);
+  --w-orb-opacity: .22;
+  --w-orb-blend: screen;
+  --w-dot: rgba(255, 255, 255, .08);
+  --w-scan: rgba(255, 255, 255, .025);
+  --w-vignette: rgba(2, 0, 14, .55);
+}
+
+.bg__image {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+.bg__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 8, 20, .2), rgba(6, 8, 20, .36));
+}
+html[data-wallpaper="custom"] .bg__image { opacity: 1; }
+
+/* Picker inside About */
+.wallpaper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.wallpaper__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wallpaper__label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.wallpaper__status {
+  max-width: 64%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.wallpaper__row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.wall-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 5px 4px 6px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--btn-bg);
+  color: var(--ink-soft);
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .15s var(--ease-pop);
+}
+.wall-swatch:hover { color: var(--ink); background: var(--accent3-a); }
+.wall-swatch:active { transform: scale(.96); }
+.wall-swatch[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--accent-2);
+  background: var(--accent2-a);
+  box-shadow: 0 0 0 2px var(--accent2-a), inset 0 1px 0 var(--glass-hi);
+}
+.wall-swatch__preview {
+  width: 100%;
+  height: 38px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, .35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 3px 8px rgba(0, 0, 0, .2);
+}
+.wall-swatch__preview--dreamcore {
+  background:
+    radial-gradient(circle at 22% 22%, rgba(255, 79, 216, .85) 0%, transparent 52%),
+    radial-gradient(circle at 82% 26%, rgba(79, 240, 255, .75) 0%, transparent 52%),
+    linear-gradient(160deg, #070316 0%, #150a36 50%, #2b0f4d 100%);
+}
+.wall-swatch__preview--y2k-chrome {
+  background:
+    radial-gradient(circle at 22% 22%, rgba(255, 140, 215, .9) 0%, transparent 52%),
+    radial-gradient(circle at 82% 26%, rgba(120, 225, 255, .95) 0%, transparent 52%),
+    linear-gradient(150deg, #dbe6ff 0%, #f4efff 30%, #ffd9f0 58%, #d6f1ff 82%, #ffffff 100%);
+}
+.wall-swatch__preview--liminal-fog {
+  background:
+    radial-gradient(circle at 24% 22%, rgba(224, 235, 160, .6) 0%, transparent 55%),
+    radial-gradient(circle at 80% 72%, rgba(150, 220, 205, .55) 0%, transparent 55%),
+    linear-gradient(165deg, #1d2420 0%, #38423a 34%, #6a6f5e 66%, #9b9782 100%);
+}
+.wall-swatch__preview--liquid-glass {
+  background:
+    radial-gradient(circle at 22% 22%, rgba(90, 235, 255, .7) 0%, transparent 55%),
+    radial-gradient(circle at 80% 30%, rgba(255, 130, 220, .55) 0%, transparent 55%),
+    linear-gradient(150deg, #041826 0%, #0a3550 36%, #1c4d7a 64%, #54398a 100%);
+}
+.wall-swatch__name {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1.15;
+  text-align: center;
+}
+.wallpaper__custom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--btn-bg);
+  transition: border-color .2s ease, background .2s ease;
+}
+.wallpaper__custom.is-active {
+  border-color: var(--accent-2);
+  background: var(--accent2-a);
+  box-shadow: 0 0 0 2px var(--accent2-a);
+}
+.wallpaper__url {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--field-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  outline: none;
+}
+.wallpaper__url::placeholder { color: var(--ink-faint); }
+.wallpaper__url:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-a);
+}
+.wallpaper__apply,
+.wallpaper__file {
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+.wallpaper__file {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.wallpaper__file input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.wallpaper__file:focus-within {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+  </style>
+</head>
+<body>
+  <!-- shared SVG symbols -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0" focusable="false">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5.5 14 12 5 18.5z" fill="currentColor"/><rect x="16" y="5" width="2.4" height="14" rx="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5.5 10 12l9 6.5z" fill="currentColor"/><rect x="5.6" y="5" width="2.4" height="14" rx="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7.5 8h9a4.5 4.5 0 0 1 4.4 5.4l-.8 3.4a2.4 2.4 0 0 1-4.2 1L14.6 16H9.4l-1.3 1.8a2.4 2.4 0 0 1-4.2-1l-.8-3.4A4.5 4.5 0 0 1 7.5 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 11v3M6.5 12.5h3M15.5 11.6h.01M17.4 13.4h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <!-- dreamy background: neon orbs, dot grid, scanlines -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__image"></div>
+    <div class="orb orb--1"></div>
+    <div class="orb orb--2"></div>
+    <div class="orb orb--3"></div>
+    <div class="orb orb--4"></div>
+    <div class="orb orb--5"></div>
+    <div class="bg__grid"></div>
+    <div class="bg__scanlines"></div>
+    <div class="bg__vignette"></div>
+  </div>
+
+  <div class="shell">
+    <!-- top status pill bar -->
+    <header class="statusbar" aria-label="System status">
+      <div class="statusbar__group">
+        <div class="pill pill--brand" title="DugiOS version 0.2">
+          <span class="led" aria-hidden="true"></span>
+          <span class="pill__strong">DUGI-OS</span>
+          <span class="pill__soft">v0.2</span>
+        </div>
+        <div class="pill pill--sprint" title="24-day sprint">
+          <span class="pill__bolt" aria-hidden="true">⚡</span>
+          <span class="pill__long">24-DAY SPRINT</span>
+          <span class="pill__short">24-DAY</span>
+        </div>
+      </div>
+      <div class="statusbar__group">
+        <div class="pill pill--clock">
+          <span class="clock__date" id="clock-date">—</span>
+          <time class="clock__time" id="clock-time" data-clock="pending">--:--:--</time>
+        </div>
+        <button class="pill pill--theme" id="theme-toggle" type="button" aria-label="Switch to pastel Y2K theme" title="Switch to pastel Y2K theme">
+          <span class="theme-ico" aria-hidden="true">
+            <svg class="ico-sun"><use href="#i-sun"/></svg>
+            <svg class="ico-moon"><use href="#i-moon"/></svg>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <main class="desktop" id="desktop">
+      <!-- floating Y2K sticker badges -->
+      <div class="stickers" aria-hidden="true">
+        <span class="sticker sticker--1">✦ dreamcore</span>
+        <span class="sticker sticker--2">Y2K ok!</span>
+        <span class="sticker sticker--3">♡ 24/7</span>
+        <span class="sticker sticker--4">★ low poly</span>
+        <span class="sticker sticker--5">☁ cyber angel</span>
+        <span class="sticker sticker--6">:3 online</span>
+      </div>
+
+      <!-- center glass widgets -->
+      <section class="widgets" aria-label="Widgets">
+        <article class="glass widget widget--goal" aria-label="Goal tracker">
+          <header class="widget__head">
+            <span class="widget__eyebrow"><span class="dot dot--pink"></span>Goal Tracker</span>
+            <span class="badge" data-goal="day">Day 1 / 24</span>
+          </header>
+          <div class="goal">
+            <div class="goal__amount">
+              <span class="goal__currency">₹</span><span class="goal__value" data-goal="value">2,729</span>
+            </div>
+            <div class="goal__meta">
+              <span class="goal__label">Sprint target</span>
+              <span class="goal__pct" data-goal="pct">4.2%</span>
+            </div>
+            <div class="progress" role="progressbar" aria-label="24-day sprint progress" aria-valuemin="0" aria-valuemax="24" aria-valuenow="1" data-goal="progress">
+              <div class="progress__fill" data-goal="fill"></div>
+            </div>
+            <div class="goal__foot">
+              <span data-goal="dayline">Day 1 of 24</span>
+              <span data-goal="left">23 days to go</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass widget widget--fm" data-fm-root aria-label="Now playing">
+          <header class="widget__head">
+            <span class="widget__eyebrow"><span class="dot dot--cyan"></span>Now Playing</span>
+            <span class="badge badge--live"><span class="live-dot"></span>LIVE</span>
+          </header>
+          <div class="fm">
+            <div class="disc" aria-hidden="true"><span class="disc__label"></span></div>
+            <div class="fm__info">
+              <p class="fm__station">Dreamcore FM</p>
+              <p class="fm__track" data-fm="sub">Neon Lullabies · soft synth</p>
+              <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="fm__controls">
+              <button class="iconbtn iconbtn--primary" type="button" data-fm-action="toggle" aria-label="Play Dreamcore FM">
+                <svg class="ico ico-play"><use href="#i-play"/></svg>
+                <svg class="ico ico-pause"><use href="#i-pause"/></svg>
+              </button>
+              <button class="iconbtn" type="button" data-fm-action="next" aria-label="Next track">
+                <svg class="ico"><use href="#i-next"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- draggable windows layer -->
+      <section class="windows" id="windows" aria-label="Open windows"></section>
+    </main>
+
+    <!-- dock -->
+    <nav class="dock" aria-label="Applications">
+      <div class="dock__inner">
+        <button class="dock__item" type="button" data-app="notes" aria-pressed="false">
+          <span class="dock__icon dock__icon--notes" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/><path d="M14 4v5h5"/><path d="M8 13h8M8 17h5"/></svg>
+          </span>
+          <span class="dock__label">Notes</span>
+        </button>
+        <button class="dock__item" type="button" data-app="fm" aria-pressed="false">
+          <span class="dock__icon dock__icon--fm" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+          </span>
+          <span class="dock__label">FM</span>
+        </button>
+        <button class="dock__item" type="button" data-app="games" aria-pressed="false">
+          <span class="dock__icon dock__icon--games" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>
+          </span>
+          <span class="dock__label">Games</span>
+        </button>
+        <button class="dock__item" type="button" data-app="sprint" aria-pressed="false">
+          <span class="dock__icon dock__icon--sprint" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="dock__label">Sprint</span>
+        </button>
+        <button class="dock__item" type="button" data-app="about" aria-pressed="false">
+          <span class="dock__icon dock__icon--about" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z"/></svg>
+          </span>
+          <span class="dock__label">About</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- app templates -->
+  <template id="tpl-notes">
+    <div class="app app--notes">
+      <div class="notes__meta">
+        <span class="notes__status" data-role="notes-status">Autosaves on this device</span>
+        <span class="notes__count" data-role="notes-count">0 chars</span>
+      </div>
+      <textarea class="notes__area" data-role="notes-input" placeholder="Write today's sprint note…" spellcheck="true" aria-label="Notes"></textarea>
+      <div class="notes__foot">
+        <span class="notes__hint">Saved in localStorage</span>
+        <button class="btn btn--ghost" type="button" data-role="notes-clear">Clear note</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-fm">
+    <div class="app app--fm" data-fm-root>
+      <div class="fm-hero">
+        <div class="disc disc--lg" aria-hidden="true"><span class="disc__label"></span></div>
+        <div class="fm-hero__text">
+          <p class="fm__kicker">98.7 · DREAMCORE FM</p>
+          <p class="fm__title" data-fm="track">Neon Lullabies</p>
+          <p class="fm__meta" data-fm="meta">soft synth · 3:42</p>
+        </div>
+      </div>
+      <div class="viz" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="fm__controls fm__controls--center">
+        <button class="iconbtn" type="button" data-fm-action="prev" aria-label="Previous track">
+          <svg class="ico"><use href="#i-prev"/></svg>
+        </button>
+        <button class="iconbtn iconbtn--primary iconbtn--lg" type="button" data-fm-action="toggle" aria-label="Play Dreamcore FM">
+          <svg class="ico ico-play"><use href="#i-play"/></svg>
+          <svg class="ico ico-pause"><use href="#i-pause"/></svg>
+        </button>
+        <button class="iconbtn" type="button" data-fm-action="next" aria-label="Next track">
+          <svg class="ico"><use href="#i-next"/></svg>
+        </button>
+      </div>
+      <ul class="tracklist" data-fm="list" aria-label="Track list"></ul>
+      <p class="fm__foot">Simulated playback · broadcast from a dream near you</p>
+    </div>
+  </template>
+
+  <template id="tpl-games">
+    <div class="app app--games">
+      <div class="games__launch" data-role="games-list" role="group" aria-label="Game launcher"></div>
+      <div class="games__bar">
+        <p class="games__now"><span class="live-dot" aria-hidden="true"></span><span class="games__now-text" data-role="games-now">No game selected</span></p>
+        <div class="games__actions">
+          <button class="iconbtn games__reload" type="button" data-role="games-reload" aria-label="Reload game" title="Reload game">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 5v6h-6"/></svg>
+          </button>
+          <a class="btn btn--ghost games__ext is-disabled" data-role="games-ext" target="_blank" rel="noopener noreferrer" aria-disabled="true">Open externally ↗</a>
+        </div>
+      </div>
+      <div class="games__stage" data-role="games-stage">
+        <div class="games__empty" data-role="games-empty">
+          <svg class="games__empty-ico" aria-hidden="true"><use href="#i-gamepad"/></svg>
+          <p><strong>Pick a game above</strong><br />It loads right here in a sandboxed frame.</p>
+        </div>
+        <iframe class="games__frame" data-role="games-frame" title="Game viewer" sandbox="allow-scripts allow-pointer-lock allow-popups allow-popups-to-escape-sandbox" allow="autoplay; fullscreen; gamepad" allowfullscreen referrerpolicy="no-referrer"></iframe>
+      </div>
+      <p class="games__hint">Sandboxed viewer · if a game won’t load, use “Open externally”.</p>
+    </div>
+  </template>
+
+  <template id="tpl-sprint">
+    <div class="app app--sprint">
+      <div class="sprint__top">
+        <div>
+          <p class="sprint__kicker">24-DAY SPRINT</p>
+          <p class="sprint__amount"><span class="goal__currency">₹</span><span data-goal="value">2,729</span></p>
+          <p class="sprint__sub"><span data-goal="day">Day 1 / 24</span> · <span data-goal="left">23 days to go</span></p>
+        </div>
+        <span class="badge" data-goal="pct">4.2%</span>
+      </div>
+      <div class="progress progress--lg" role="progressbar" aria-label="24-day sprint progress" aria-valuemin="0" aria-valuemax="24" aria-valuenow="1" data-goal="progress">
+        <div class="progress__fill" data-goal="fill"></div>
+      </div>
+      <div class="daygrid" data-goal="grid" role="list" aria-label="Sprint days"></div>
+      <div class="stats">
+        <div class="stat"><span class="stat__k">Daily pace</span><span class="stat__v" data-goal="pace">₹114</span></div>
+        <div class="stat"><span class="stat__k">Days left</span><span class="stat__v" data-goal="daysleft">23</span></div>
+        <div class="stat"><span class="stat__k">Status</span><span class="stat__v stat__v--accent">On track</span></div>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-about">
+    <div class="app app--about">
+      <div class="about__hero">
+        <span class="about__logo" aria-hidden="true">✦</span>
+        <div>
+          <p class="about__title">DugiOS <span>v0.2</span></p>
+          <p class="about__sub">Dreamcore Y2K · Liquid Glass edition</p>
+        </div>
+      </div>
+      <p class="about__text">A tiny mobile-first web OS built for the 24-day sprint. Glassy widgets, dreamy orbs and a notepad that remembers everything.</p>
+      <ul class="about__list">
+        <li><span>◆</span> Drag windows by the title bar (touch friendly)</li>
+        <li><span>◆</span> Notes autosave to localStorage</li>
+        <li><span>◆</span> Theme toggle: Dreamcore ↔ Pastel Y2K</li>
+        <li><span>◆</span> Live clock synced every second</li>
+      </ul>
+      <div class="about__chips">
+        <span class="chip">24-day sprint</span><span class="chip">Day 1 / 24</span><span class="chip">₹2,729</span>
+      </div>
+      <div class="wallpaper" data-role="wallpaper">
+        <div class="wallpaper__head">
+          <span class="wallpaper__label">Wallpaper</span>
+          <span class="wallpaper__status" data-role="wall-status" aria-live="polite">Dreamcore</span>
+        </div>
+        <div class="wallpaper__row" role="group" aria-label="Wallpaper presets">
+          <button class="wall-swatch" type="button" data-wallpaper-option="dreamcore" aria-pressed="true" title="Dreamcore">
+            <span class="wall-swatch__preview wall-swatch__preview--dreamcore" aria-hidden="true"></span>
+            <span class="wall-swatch__name">Dreamcore</span>
+          </button>
+          <button class="wall-swatch" type="button" data-wallpaper-option="y2k-chrome" aria-pressed="false" title="Y2K Chrome">
+            <span class="wall-swatch__preview wall-swatch__preview--y2k-chrome" aria-hidden="true"></span>
+            <span class="wall-swatch__name">Y2K Chrome</span>
+          </button>
+          <button class="wall-swatch" type="button" data-wallpaper-option="liminal-fog" aria-pressed="false" title="Liminal Fog">
+            <span class="wall-swatch__preview wall-swatch__preview--liminal-fog" aria-hidden="true"></span>
+            <span class="wall-swatch__name">Liminal Fog</span>
+          </button>
+          <button class="wall-swatch" type="button" data-wallpaper-option="liquid-glass" aria-pressed="false" title="Liquid Glass">
+            <span class="wall-swatch__preview wall-swatch__preview--liquid-glass" aria-hidden="true"></span>
+            <span class="wall-swatch__name">Liquid Glass</span>
+          </button>
+        </div>
+        <div class="wallpaper__custom" data-role="wall-custom">
+          <input class="wallpaper__url" type="url" data-role="wall-url" placeholder="Custom image URL…" aria-label="Custom wallpaper image URL" autocomplete="off" spellcheck="false" inputmode="url" />
+          <button class="btn btn--ghost wallpaper__apply" type="button" data-role="wall-apply">Apply</button>
+          <label class="btn btn--ghost wallpaper__file" title="Choose a wallpaper image file">
+            <input type="file" accept="image/*" data-role="wall-file" aria-label="Choose a custom wallpaper image file" />
+            <span>File…</span>
+          </label>
+        </div>
+      </div>
+      <p class="about__foot">Stay dreamy ✦</p>
+    </div>
+  </template>
+  <script>
+/* =========================================================
+   DugiOS v0.2 — modular, dependency-free
+   Modules: store · Clock · Theme · Wallpaper · Goal · Radio · Notes · Games · WindowManager
+   ========================================================= */
+(() => {
+  'use strict';
+
+  /* ---------- helpers ---------- */
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const pad2 = (value) => String(value).padStart(2, '0');
+  const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
+  const isElement = (value) => value instanceof Element;
+
+  /* ---------- safe localStorage wrapper ---------- */
+  const store = (() => {
+    const PREFIX = 'dugi-os:';
+    return {
+      get(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(PREFIX + key);
+          return raw === null ? fallback : JSON.parse(raw);
+        } catch (error) {
+          return fallback;
+        }
+      },
+      set(key, value) {
+        try {
+          window.localStorage.setItem(PREFIX + key, JSON.stringify(value));
+          return true;
+        } catch (error) {
+          return false;
+        }
+      },
+    };
+  })();
+
+  /* ---------- Clock: live HH:MM:SS, re-aligned to the second boundary ---------- */
+  const Clock = (() => {
+    let timer = 0;
+    let started = false;
+
+    function render(now) {
+      const timeEl = $('#clock-time');
+      if (!timeEl) return;
+      timeEl.textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+      try {
+        timeEl.setAttribute('datetime', now.toISOString());
+      } catch (error) { /* ignore */ }
+      timeEl.dataset.clock = 'live';
+
+      const dateEl = $('#clock-date');
+      if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+      }
+    }
+
+    function schedule() {
+      window.clearTimeout(timer);
+      const now = new Date();
+      render(now);
+      // fire just after the next second ticks so the display never lags
+      timer = window.setTimeout(schedule, 1000 - now.getMilliseconds() + 5);
+    }
+
+    function init() {
+      if (started) return;
+      started = true;
+      schedule();
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) window.clearTimeout(timer);
+        else schedule();
+      });
+      window.addEventListener('focus', schedule);
+      window.addEventListener('pageshow', schedule);
+    }
+
+    return { init, render };
+  })();
+
+  /* ---------- Theme: dark Dreamcore <-> pastel Y2K ---------- */
+  const Theme = (() => {
+    const THEMES = {
+      dreamcore: { next: 'y2k', color: '#0b0620', label: 'Switch to pastel Y2K theme' },
+      y2k: { next: 'dreamcore', color: '#ffe9f6', label: 'Switch to dark Dreamcore theme' },
+    };
+
+    function apply(name, persist = true) {
+      const theme = Object.prototype.hasOwnProperty.call(THEMES, name) ? name : 'dreamcore';
+      document.documentElement.dataset.theme = theme;
+
+      const meta = $('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', THEMES[theme].color);
+
+      const btn = $('#theme-toggle');
+      if (btn) {
+        btn.setAttribute('aria-label', THEMES[theme].label);
+        btn.setAttribute('title', THEMES[theme].label);
+        btn.setAttribute('aria-pressed', String(theme === 'y2k'));
+      }
+      if (persist) store.set('theme', theme);
+    }
+
+    function init() {
+      const saved = store.get('theme', 'dreamcore');
+      apply(saved, false);
+
+      const btn = $('#theme-toggle');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const current = document.documentElement.dataset.theme === 'y2k' ? 'y2k' : 'dreamcore';
+          apply(THEMES[current].next);
+        });
+      }
+    }
+
+    return { init, apply };
+  })();
+
+  /* ---------- Goal: 24-day sprint tracker ---------- */
+  const Goal = (() => {
+    const CONFIG = Object.freeze({ day: 1, days: 24, amount: 2729, currency: '₹' });
+    const inr = new Intl.NumberFormat('en-IN');
+    const sprintDay = clamp(CONFIG.day, 0, CONFIG.days);
+    const pct = (sprintDay / CONFIG.days) * 100;
+    const daysLeft = Math.max(0, CONFIG.days - sprintDay);
+
+    function buildGrid(root) {
+      $$('[data-goal="grid"]', root).forEach((grid) => {
+        if (grid.childElementCount > 0) return;
+        const fragment = document.createDocumentFragment();
+        for (let day = 1; day <= CONFIG.days; day += 1) {
+          const cell = document.createElement('span');
+          cell.className = 'day';
+          cell.dataset.day = String(day);
+          cell.setAttribute('role', 'listitem');
+          cell.textContent = String(day);
+          cell.setAttribute('aria-label', day === sprintDay ? `Day ${day}, today` : `Day ${day}`);
+          fragment.appendChild(cell);
+        }
+        grid.appendChild(fragment);
+      });
+    }
+
+    function apply(root = document) {
+      $$('[data-goal="day"]', root).forEach((el) => { el.textContent = `Day ${sprintDay} / ${CONFIG.days}`; });
+      $$('[data-goal="value"]', root).forEach((el) => { el.textContent = inr.format(CONFIG.amount); });
+      $$('[data-goal="pct"]', root).forEach((el) => { el.textContent = `${pct.toFixed(1)}%`; });
+      $$('[data-goal="left"]', root).forEach((el) => {
+        el.textContent = `${daysLeft} ${daysLeft === 1 ? 'day' : 'days'} to go`;
+      });
+      $$('[data-goal="dayline"]', root).forEach((el) => { el.textContent = `Day ${sprintDay} of ${CONFIG.days}`; });
+      $$('[data-goal="daysleft"]', root).forEach((el) => { el.textContent = String(daysLeft); });
+      $$('[data-goal="pace"]', root).forEach((el) => {
+        el.textContent = `${CONFIG.currency}${inr.format(Math.round(CONFIG.amount / CONFIG.days))}`;
+      });
+      $$('[data-goal="fill"]', root).forEach((el) => { el.style.setProperty('--p', (pct / 100).toFixed(4)); });
+      $$('[data-goal="progress"]', root).forEach((el) => {
+        el.setAttribute('aria-valuemax', String(CONFIG.days));
+        el.setAttribute('aria-valuenow', String(sprintDay));
+        el.setAttribute('aria-valuetext', `Day ${sprintDay} of ${CONFIG.days}`);
+      });
+
+      buildGrid(root);
+      $$('[data-goal="grid"] .day', root).forEach((cell) => {
+        const day = Number(cell.dataset.day);
+        cell.classList.toggle('is-done', day < sprintDay);
+        cell.classList.toggle('is-current', day === sprintDay);
+      });
+    }
+
+    return { CONFIG, apply };
+  })();
+
+  /* ---------- Radio: Dreamcore FM (simulated playback, synced widget + window) ---------- */
+  const Radio = (() => {
+  const STATION = 'Dreamcore FM';
+  const TRACKS = Object.freeze([
+    { title: '505', meta: 'music/505.mp3', src: 'music/505.mp3' },
+    { title: 'Bargad', meta: 'music/bargad.mp3', src: 'music/bargad.mp3' },
+    { title: 'Catwoman', meta: 'music/catwoman.mp3', src: 'music/catwoman.mp3' },
+    { title: 'Daft Punk', meta: 'music/daft-punk.mp3', src: 'music/daft-punk.mp3' },
+    { title: 'Departure Lane', meta: 'music/departure-lane.mp3', src: 'music/departure-lane.mp3' },
+    { title: 'Golden Brown', meta: 'music/golden-brown.mp3', src: 'music/golden-brown.mp3' }
+  ]);
+
+
+
+    const savedIndex = Number(store.get('fm-track', 0));
+    let index = clamp(Number.isFinite(savedIndex) ? savedIndex : 0, 0, TRACKS.length - 1);
+    let playing = false;
+  const audio = new Audio();
+  audio.preload = 'metadata';
+  audio.src = TRACKS[index].src;
+  audio.addEventListener('ended', () => {
+    index = (index + 1) % TRACKS.length;
+    audio.src = TRACKS[index].src;
+    audio.play().catch(() => {});
+  });
+
+    function buildLists() {
+      $$('[data-fm="list"]').forEach((list) => {
+        if (list.childElementCount > 0) return;
+        TRACKS.forEach((track, i) => {
+          const item = document.createElement('li');
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'track';
+          button.dataset.fmAction = 'select';
+          button.dataset.index = String(i);
+          button.innerHTML = '<span class="track__num"></span><span class="track__title"></span><span class="track__meta"></span>';
+          $('.track__num', button).textContent = pad2(i + 1);
+          $('.track__title', button).textContent = track.title;
+          $('.track__meta', button).textContent = track.meta;
+          item.appendChild(button);
+          list.appendChild(item);
+        });
+      });
+    }
+
+    function sync() {
+      const track = TRACKS[index];
+      buildLists();
+if (audio.src && !audio.src.endsWith('/' + track.src)) {
+  audio.src = track.src;
+}
+if (playing) {
+  audio.play().catch(() => {});
+} else {
+  audio.pause();
+}
+
+
+      $$('[data-fm-root]').forEach((root) => {
+        root.classList.toggle('is-playing', playing);
+
+        $$('[data-fm="track"]', root).forEach((el) => { el.textContent = track.title; });
+        $$('[data-fm="sub"]', root).forEach((el) => {
+          const mood = track.meta.split('·')[0].trim();
+          el.textContent = `${track.title} · ${mood}`;
+        });
+        $$('[data-fm="meta"]', root).forEach((el) => { el.textContent = track.meta; });
+
+        $$('.track', root).forEach((button) => {
+          const active = Number(button.dataset.index) === index;
+          button.classList.toggle('is-active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+        $$('[data-fm-action="toggle"]', root).forEach((button) => {
+          const label = `${playing ? 'Pause' : 'Play'} ${STATION}`;
+          button.setAttribute('aria-label', label);
+          button.setAttribute('title', label);
+          button.setAttribute('aria-pressed', String(playing));
+        });
+      });
+    }
+
+    function setPlaying(value) {
+      playing = Boolean(value);
+      sync();
+    }
+
+    function select(nextIndex) {
+      index = clamp(nextIndex, 0, TRACKS.length - 1);
+      store.set('fm-track', index);
+      playing = true;
+      sync();
+    }
+
+    function init() {
+      document.addEventListener('click', (event) => {
+        if (!isElement(event.target)) return;
+        const button = event.target.closest('[data-fm-action]');
+        if (!button) return;
+        const action = button.dataset.fmAction;
+        if (action === 'toggle') setPlaying(!playing);
+        else if (action === 'next') select((index + 1) % TRACKS.length);
+        else if (action === 'prev') select((index - 1 + TRACKS.length) % TRACKS.length);
+        else if (action === 'select') select(Number(button.dataset.index) || 0);
+      });
+      sync();
+    }
+
+    return { init, sync };
+  })();
+
+  /* ---------- Notes: autosaves to localStorage ---------- */
+  const Notes = (() => {
+    const KEY = 'notes';
+    const SAVE_DELAY = 350;
+    const DEFAULT_NOTE = [
+      'Welcome to DugiOS ✦',
+      '',
+      'This note autosaves to this device (localStorage).',
+      'Day 1 of 24 — dream big, ship small.',
+    ].join('\n');
+
+    let els = null;
+    let saveTimer = 0;
+    let clearTimer = 0;
+    let dirty = false;
+
+    function setStatus(text) {
+      if (els) els.status.textContent = text;
+    }
+
+    function updateCount() {
+      if (!els) return;
+      const length = els.input.value.length;
+      els.count.textContent = `${length} ${length === 1 ? 'char' : 'chars'}`;
+    }
+
+    function resetClearButton() {
+      if (!els) return;
+      window.clearTimeout(clearTimer);
+      clearTimer = 0;
+      els.clear.classList.remove('is-confirm');
+      els.clear.textContent = 'Clear note';
+    }
+
+    function persist() {
+      window.clearTimeout(saveTimer);
+      saveTimer = 0;
+      if (!els) return;
+      const ok = store.set(KEY, els.input.value);
+      dirty = !ok;
+      if (ok) {
+        const now = new Date();
+        setStatus(`Saved · ${pad2(now.getHours())}:${pad2(now.getMinutes())}`);
+      } else {
+        setStatus('Storage unavailable — note kept for this session');
+      }
+    }
+
+    function scheduleSave() {
+      dirty = true;
+      setStatus('Saving…');
+      window.clearTimeout(saveTimer);
+      saveTimer = window.setTimeout(persist, SAVE_DELAY);
+    }
+
+    function flush() {
+      if (dirty && els) persist();
+    }
+
+    function mount(root) {
+      const input = $('[data-role="notes-input"]', root);
+      if (!input) return;
+
+      els = {
+        input,
+        status: $('[data-role="notes-status"]', root),
+        count: $('[data-role="notes-count"]', root),
+        clear: $('[data-role="notes-clear"]', root),
+      };
+      window.clearTimeout(saveTimer);
+      window.clearTimeout(clearTimer);
+      saveTimer = 0;
+      clearTimer = 0;
+      dirty = false;
+
+      const stored = store.get(KEY, null);
+      const hasStored = typeof stored === 'string';
+      input.value = hasStored ? stored : DEFAULT_NOTE;
+      updateCount();
+      resetClearButton();
+      setStatus(hasStored ? 'Saved on this device' : 'Autosaves on this device');
+
+      input.addEventListener('input', () => {
+        updateCount();
+        scheduleSave();
+      });
+      input.addEventListener('blur', flush);
+
+      els.clear.addEventListener('click', () => {
+        if (!input.value) {
+          input.focus();
+          return;
+        }
+        if (!els.clear.classList.contains('is-confirm')) {
+          els.clear.classList.add('is-confirm');
+          els.clear.textContent = 'Tap again to clear';
+          window.clearTimeout(clearTimer);
+          clearTimer = window.setTimeout(resetClearButton, 2600);
+          return;
+        }
+        input.value = '';
+        updateCount();
+        dirty = true;
+        persist();
+        resetClearButton();
+        input.focus();
+      });
+    }
+
+    function unmount() {
+      flush();
+      window.clearTimeout(saveTimer);
+      window.clearTimeout(clearTimer);
+      saveTimer = 0;
+      clearTimer = 0;
+      els = null;
+      dirty = false;
+    }
+
+    function init() {
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) flush();
+      });
+      window.addEventListener('pagehide', flush);
+    }
+
+    return { init, mount, unmount, flush };
+  })();
+
+  /* ---------- Wallpaper: 4 presets + optional custom image (localStorage: dugios_wallpaper) ---------- */
+  const Wallpaper = (() => {
+    const STORAGE_KEY = 'dugios_wallpaper';
+    const PRESETS = Object.freeze(['dreamcore', 'y2k-chrome', 'liminal-fog', 'liquid-glass']);
+    const LABELS = Object.freeze({
+      dreamcore: 'Dreamcore',
+      'y2k-chrome': 'Y2K Chrome',
+      'liminal-fog': 'Liminal Fog',
+      'liquid-glass': 'Liquid Glass',
+      custom: 'Custom Image',
+    });
+    const DEFAULT = Object.freeze({ preset: 'dreamcore', image: '' });
+
+    let state = { ...DEFAULT };
+    let els = null;
+
+    const isPreset = (value) => PRESETS.includes(value);
+
+    function normaliseImageUrl(raw) {
+      const url = String(raw == null ? '' : raw).trim();
+      if (!url) return null;
+      if (/^data:image\//i.test(url) || /^blob:/i.test(url)) return url;
+      if (/^https?:\/\//i.test(url)) return url;
+      if (/^[a-z][a-z0-9+.-]*:/i.test(url)) return null; // reject javascript:, file:, etc.
+      return url; // relative path
+    }
+
+    function readSaved() {
+      let raw = null;
+      try { raw = window.localStorage.getItem(STORAGE_KEY); } catch (error) { raw = null; }
+      if (!raw) return { ...DEFAULT };
+
+      let parsed = raw;
+      try { parsed = JSON.parse(raw); } catch (error) { parsed = raw; }
+
+      if (typeof parsed === 'string') {
+        return isPreset(parsed) ? { preset: parsed, image: '' } : { ...DEFAULT };
+      }
+      if (!parsed || typeof parsed !== 'object') return { ...DEFAULT };
+
+      const image = normaliseImageUrl(parsed.image) || '';
+      if (parsed.preset === 'custom' && image) return { preset: 'custom', image };
+      if (isPreset(parsed.preset)) return { preset: parsed.preset, image };
+      if (image) return { preset: 'custom', image };
+      return { ...DEFAULT };
+    }
+
+    function saveState() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function paint() {
+      document.documentElement.dataset.wallpaper = state.preset;
+      const layer = $('.bg__image');
+      if (!layer) return;
+      if (state.image) {
+        const safe = state.image.replace(/[\r\n]+/g, '').replace(/["\\]/g, '\\$&');
+        layer.style.backgroundImage = `url("${safe}")`;
+      } else {
+        layer.style.backgroundImage = '';
+      }
+    }
+
+    function syncPicker(message) {
+      if (!els) return;
+      $$('[data-wallpaper-option]', els.root).forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.wallpaperOption === state.preset));
+      });
+      els.custom.classList.toggle('is-active', state.preset === 'custom');
+
+      const isDataUrl = state.image.startsWith('data:');
+      if (state.preset === 'custom' && state.image) {
+        els.url.value = isDataUrl ? '' : state.image;
+        els.url.placeholder = isDataUrl ? 'Uploaded image — paste URL or choose file' : 'Custom image URL…';
+      } else {
+        els.url.value = '';
+        els.url.placeholder = 'Custom image URL…';
+      }
+      els.status.textContent = message || LABELS[state.preset] || 'Dreamcore';
+    }
+
+    function apply(preset, image = '') {
+      const safeImage = normaliseImageUrl(image) || '';
+      let nextPreset = preset;
+      if (nextPreset !== 'custom' && !isPreset(nextPreset)) nextPreset = 'dreamcore';
+      if (nextPreset === 'custom' && !safeImage) nextPreset = 'dreamcore';
+
+      state = { preset: nextPreset, image: safeImage };
+      paint();
+      const saved = saveState();
+
+      let message;
+      if (saved) {
+        message = `${LABELS[state.preset]} · saved`;
+      } else {
+        message = state.preset === 'custom' ? 'Too big to save — session only' : `${LABELS[state.preset]} · session only`;
+      }
+      syncPicker(message);
+      return saved;
+    }
+
+    // Reads an image file, downscales big photos with a canvas, returns a data URL.
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('read-failed'));
+        reader.onload = () => {
+          const src = String(reader.result || '');
+          if (!src) { reject(new Error('empty-file')); return; }
+
+          const img = new Image();
+          img.onerror = () => reject(new Error('decode-failed'));
+          img.onload = () => {
+            try {
+              const maxSide = 1920;
+              const width = img.naturalWidth || img.width || 0;
+              const height = img.naturalHeight || img.height || 0;
+              const scale = Math.min(1, maxSide / Math.max(width || 1, height || 1));
+              if (!width || !height || (scale === 1 && src.length <= 900000)) {
+                resolve(src);
+                return;
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, Math.round(width * scale));
+              canvas.height = Math.max(1, Math.round(height * scale));
+              const ctx = canvas.getContext('2d');
+              if (!ctx) { resolve(src); return; }
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              const out = canvas.toDataURL('image/jpeg', 0.82);
+              resolve(out && out.startsWith('data:image/') ? out : src);
+            } catch (error) {
+              resolve(src);
+            }
+          };
+          img.src = src;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function mount(root) {
+      const picker = $('[data-role="wallpaper"]', root);
+      const urlInput = $('[data-role="wall-url"]', root);
+      const status = $('[data-role="wall-status"]', root);
+      const customRow = $('[data-role="wall-custom"]', root);
+      if (!picker || !urlInput || !status || !customRow) return;
+
+      els = {
+        root: picker,
+        url: urlInput,
+        status,
+        custom: customRow,
+        applyBtn: $('[data-role="wall-apply"]', root),
+        fileInput: $('[data-role="wall-file"]', root),
+      };
+      syncPicker();
+
+      picker.addEventListener('click', (event) => {
+        if (!isElement(event.target)) return;
+        const button = event.target.closest('[data-wallpaper-option]');
+        if (!button) return;
+        const preset = button.dataset.wallpaperOption;
+        if (isPreset(preset)) apply(preset);
+      });
+
+      const applyUrl = () => {
+        const raw = urlInput.value.trim();
+        if (!raw) {
+          syncPicker('Paste an image URL first');
+          urlInput.focus();
+          return;
+        }
+        const url = normaliseImageUrl(raw);
+        if (!url) {
+          syncPicker('Use an http(s) image URL or a file');
+          return;
+        }
+        apply('custom', url);
+      };
+
+      if (els.applyBtn) els.applyBtn.addEventListener('click', applyUrl);
+      urlInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          applyUrl();
+        }
+      });
+
+      if (els.fileInput) {
+        els.fileInput.addEventListener('change', () => {
+          const file = els.fileInput.files && els.fileInput.files[0];
+          if (!file) return;
+          if (!String(file.type || '').startsWith('image/')) {
+            syncPicker('Please choose an image file');
+            els.fileInput.value = '';
+            return;
+          }
+          syncPicker('Reading image…');
+          fileToDataUrl(file)
+            .then((dataUrl) => {
+              if (els) apply('custom', dataUrl);
+            })
+            .catch(() => {
+              if (els) syncPicker('Could not read that image');
+            })
+            .then(() => {
+              if (els && els.fileInput) els.fileInput.value = '';
+            });
+        });
+      }
+    }
+
+    function unmount() {
+      els = null;
+    }
+
+    function init() {
+      state = readSaved();
+      paint();
+    }
+
+    return { init, mount, unmount };
+  })();
+
+  /* ---------- Games: launcher + sandboxed iframe viewer ---------- */
+  const Games = (() => {
+    const STORAGE_KEY = 'last-game';
+    // ↓↓↓ Swap these two placeholder URLs for your GitHub Pages game links ↓↓↓
+    // (If you serve DugiOS and the games from the same origin, relative paths
+    //  like "Games/crypt.html" and "Games/flappy.html" also work.)
+    const GAMES = Object.freeze([
+      {
+        id: 'ashen-crypt',
+        title: 'Ashen Crypt',
+        tag: 'Dungeon crawler',
+        badge: 'AC',
+        url:'ashen-crypt.html'
+      },
+      {
+        id: 'flappy-bird',
+        title: 'GTA 6 Flappy Bird',
+        tag: 'Arcade flapper',
+        badge: 'FB',
+        url: 'flappy.html',
+      },
+    ]);
+    // Sandbox: scripts + pointer lock + popups only. Add "allow-same-origin" if a
+    // game needs cookies/localStorage inside the frame.
+    const SANDBOX = 'allow-scripts allow-pointer-lock allow-popups allow-popups-to-escape-sandbox';
+
+    let els = null;
+    let currentId = null;
+
+    function findGame(id) {
+      return GAMES.find((game) => game.id === id) || null;
+    }
+
+    function buildLauncher() {
+      if (!els || els.list.childElementCount > 0) return;
+      GAMES.forEach((game) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'game-card';
+        card.dataset.gameId = game.id;
+        card.setAttribute('aria-pressed', 'false');
+        card.innerHTML = '<span class="game-card__badge" aria-hidden="true"></span><span class="game-card__text"><span class="game-card__title"></span><span class="game-card__tag"></span></span>';
+        $('.game-card__badge', card).textContent = game.badge;
+        $('.game-card__title', card).textContent = game.title;
+        $('.game-card__tag', card).textContent = game.tag;
+        els.list.appendChild(card);
+      });
+    }
+
+    function sync() {
+      if (!els) return;
+      const game = findGame(currentId);
+
+      $$('.game-card', els.list).forEach((card) => {
+        const active = Boolean(game) && card.dataset.gameId === game.id;
+        card.classList.toggle('is-active', active);
+        card.setAttribute('aria-pressed', String(active));
+      });
+
+      els.stage.classList.toggle('has-game', Boolean(game) && els.frame.hasAttribute('src'));
+
+      if (game) {
+        els.now.textContent = els.loaded ? game.title : `Loading ${game.title}…`;
+        els.ext.setAttribute('href', game.url);
+        els.ext.classList.remove('is-disabled');
+        els.ext.removeAttribute('aria-disabled');
+        els.ext.setAttribute('aria-label', `Open ${game.title} externally in a new tab`);
+      } else {
+        els.now.textContent = 'No game selected';
+        els.ext.removeAttribute('href');
+        els.ext.classList.add('is-disabled');
+        els.ext.setAttribute('aria-disabled', 'true');
+        els.ext.setAttribute('aria-label', 'Open externally — select a game first');
+      }
+    }
+
+    function loadGame(game) {
+      els.loaded = false;
+      els.frame.dataset.game = game.id;
+      els.frame.src = game.url;
+    }
+
+    function select(id) {
+      const game = findGame(id);
+      if (!els || !game) return;
+      currentId = game.id;
+      store.set(STORAGE_KEY, game.id);
+      if (els.frame.dataset.game !== game.id) loadGame(game);
+      sync();
+    }
+
+    function reload() {
+      const game = findGame(currentId);
+      if (!els || !game) return;
+      els.loaded = false;
+      els.frame.src = game.url;
+      sync();
+    }
+
+    function mount(root) {
+      const list = $('[data-role="games-list"]', root);
+      const frame = $('[data-role="games-frame"]', root);
+      const stage = $('[data-role="games-stage"]', root);
+      if (!list || !frame || !stage) return;
+
+      els = {
+        root,
+        list,
+        frame,
+        stage,
+        now: $('[data-role="games-now"]', root),
+        ext: $('[data-role="games-ext"]', root),
+        reload: $('[data-role="games-reload"]', root),
+        loaded: false,
+      };
+
+      frame.setAttribute('sandbox', SANDBOX);
+      frame.removeAttribute('src');
+      frame.removeAttribute('data-game');
+      currentId = null;
+      buildLauncher();
+      sync();
+
+      // restore the last selected game from localStorage
+      const saved = store.get(STORAGE_KEY, null);
+      if (typeof saved === 'string' && findGame(saved)) select(saved);
+
+      list.addEventListener('click', (event) => {
+        if (!isElement(event.target)) return;
+        const card = event.target.closest('.game-card');
+        if (card && card.dataset.gameId) select(card.dataset.gameId);
+      });
+
+      frame.addEventListener('load', () => {
+        if (!els || !els.frame.getAttribute('src')) return;
+        els.loaded = true;
+        sync();
+      });
+
+      if (els.reload) els.reload.addEventListener('click', reload);
+    }
+
+    function unmount() {
+      if (els) els.frame.removeAttribute('src');
+      els = null;
+      currentId = null;
+    }
+
+    return { mount, unmount, GAMES };
+  })();
+
+  /* ---------- WindowManager: draggable glass windows (Pointer Events) ---------- */
+  const WindowManager = (() => {
+    const GAP = 8;
+    const DRAG_DISTANCE = 0;
+    const APPS = {
+      notes: {
+        title: 'Notes',
+        template: 'tpl-notes',
+        mount: (root) => Notes.mount(root),
+        unmount: () => Notes.unmount(),
+      },
+      fm: {
+        title: 'Dreamcore FM',
+        template: 'tpl-fm',
+        mount: () => Radio.sync(),
+      },
+      games: {
+        title: 'Games',
+        template: 'tpl-games',
+        mount: (root) => Games.mount(root),
+        unmount: () => Games.unmount(),
+      },
+      sprint: {
+        title: 'Sprint Tracker',
+        template: 'tpl-sprint',
+        mount: (root) => Goal.apply(root),
+      },
+      about: {
+        title: 'About DugiOS',
+        template: 'tpl-about',
+        mount: (root) => Wallpaper.mount(root),
+        unmount: () => Wallpaper.unmount(),
+      },
+    };
+
+    const openWindows = new Map();
+    let layer = null;
+    let dock = null;
+    let topZ = 10;
+    let cascade = 0;
+
+    function bounds() {
+      return { width: layer.clientWidth, height: layer.clientHeight };
+    }
+
+    function clampPosition(left, top, width, height) {
+      const { width: W, height: H } = bounds();
+      const maxLeft = Math.max(GAP, W - width - GAP);
+      const maxTop = Math.max(GAP, H - height - GAP);
+      return { left: clamp(left, GAP, maxLeft), top: clamp(top, GAP, maxTop) };
+    }
+
+    function place(el, left, top) {
+      el.style.left = `${Math.round(left)}px`;
+      el.style.top = `${Math.round(top)}px`;
+    }
+
+    function focusWindow(win) {
+      topZ += 1;
+      win.el.style.zIndex = String(topZ);
+      openWindows.forEach((other) => {
+        other.el.classList.toggle('is-focused', other === win);
+      });
+    }
+
+    function syncDock() {
+      if (!dock) return;
+      $$('.dock__item', dock).forEach((button) => {
+        const win = openWindows.get(button.dataset.app);
+        const isOpen = Boolean(win) && !win.minimized;
+        button.classList.toggle('is-open', isOpen);
+        button.setAttribute('aria-pressed', String(Boolean(win)));
+      });
+    }
+
+    function buildWindow(appId, app) {
+      const tpl = document.getElementById(app.template);
+      if (!tpl) return null;
+
+      const win = document.createElement('section');
+      win.className = 'window glass';
+      win.dataset.app = appId;
+      win.setAttribute('role', 'dialog');
+      win.setAttribute('aria-label', app.title);
+
+      const bar = document.createElement('header');
+      bar.className = 'window__bar';
+      bar.innerHTML = [
+        '<div class="window__title"><span class="window__dot" aria-hidden="true"></span><span class="window__name"></span></div>',
+        '<div class="window__actions">',
+        `<button class="winbtn" type="button" data-win="minimize" aria-label="Minimize ${app.title}" title="Minimize">–</button>`,
+        `<button class="winbtn winbtn--close" type="button" data-win="close" aria-label="Close ${app.title}" title="Close">×</button>`,
+        '</div>',
+      ].join('');
+      $('.window__name', bar).textContent = app.title;
+
+      const body = document.createElement('div');
+      body.className = 'window__body';
+      body.appendChild(tpl.content.cloneNode(true));
+
+      win.append(bar, body);
+      return win;
+    }
+
+    function bindWindow(win) {
+      const { el } = win;
+      const bar = $('.window__bar', el);
+
+      el.addEventListener('pointerdown', () => focusWindow(win), true);
+
+      el.addEventListener('click', (event) => {
+        if (!isElement(event.target)) return;
+        const button = event.target.closest('[data-win]');
+        if (!button) return;
+        if (button.dataset.win === 'close') closeWindow(win);
+        else if (button.dataset.win === 'minimize') minimizeWindow(win);
+      });
+
+      if (!bar) return;
+      let drag = null;
+
+      bar.addEventListener('pointerdown', (event) => {
+        if (event.button !== undefined && event.button !== 0) return;
+        if (isElement(event.target) && event.target.closest('button')) return;
+        event.preventDefault();
+        focusWindow(win);
+
+        const rect = el.getBoundingClientRect();
+        const layerRect = layer.getBoundingClientRect();
+        drag = {
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          left: rect.left - layerRect.left,
+          top: rect.top - layerRect.top,
+          width: rect.width,
+          height: rect.height,
+          moved: false,
+        };
+        el.classList.add('is-dragging');
+        try {
+          bar.setPointerCapture(event.pointerId);
+        } catch (error) { /* ignore */ }
+      });
+
+      bar.addEventListener('pointermove', (event) => {
+        if (!drag || event.pointerId !== drag.pointerId) return;
+        event.preventDefault();
+        const dx = event.clientX - drag.startX;
+        const dy = event.clientY - drag.startY;
+        if (Math.abs(dx) + Math.abs(dy) > DRAG_DISTANCE) drag.moved = true;
+        const next = clampPosition(drag.left + dx, drag.top + dy, drag.width, drag.height);
+        place(el, next.left, next.top);
+      });
+
+      const endDrag = (event) => {
+        if (!drag || (event && event.pointerId !== drag.pointerId)) return;
+        const pointerId = drag.pointerId;
+        drag = null;
+        el.classList.remove('is-dragging');
+        try {
+          if (bar.hasPointerCapture(pointerId)) bar.releasePointerCapture(pointerId);
+        } catch (error) { /* ignore */ }
+      };
+
+      bar.addEventListener('pointerup', endDrag);
+      bar.addEventListener('pointercancel', endDrag);
+      bar.addEventListener('lostpointercapture', endDrag);
+    }
+
+    function openApp(appId) {
+      const app = APPS[appId];
+      if (!app || !layer) return;
+
+      const existing = openWindows.get(appId);
+      if (existing) {
+        if (existing.minimized) {
+          existing.minimized = false;
+          existing.el.classList.remove('is-minimized');
+        }
+        focusWindow(existing);
+        syncDock();
+        return;
+      }
+
+      const el = buildWindow(appId, app);
+      if (!el) return;
+
+      const win = { appId, el, minimized: false };
+      openWindows.set(appId, win);
+      layer.appendChild(el);
+
+      if (app.mount) app.mount($('.window__body', el), win);
+
+      const width = el.offsetWidth;
+      const height = el.offsetHeight;
+      const { width: W, height: H } = bounds();
+      const offset = (cascade % 3) * 16;
+      cascade += 1;
+      const pos = clampPosition((W - width) / 2 + offset, (H - height) / 2 + offset, width, height);
+      place(el, pos.left, pos.top);
+
+      bindWindow(win);
+      focusWindow(win);
+      syncDock();
+    }
+
+    function closeWindow(win) {
+      const app = APPS[win.appId];
+      if (app && app.unmount) {
+        try { app.unmount(); } catch (error) { /* ignore */ }
+      }
+      win.el.remove();
+      openWindows.delete(win.appId);
+      syncDock();
+
+      // focus the top-most remaining window
+      let top = null;
+      openWindows.forEach((other) => {
+        if (other.minimized) return;
+        if (!top || Number(other.el.style.zIndex || 0) > Number(top.el.style.zIndex || 0)) top = other;
+      });
+      if (top) focusWindow(top);
+    }
+
+    function minimizeWindow(win) {
+      win.minimized = true;
+      win.el.classList.add('is-minimized');
+      syncDock();
+    }
+
+    function clampAll() {
+      if (!layer) return;
+      openWindows.forEach((win) => {
+        if (win.minimized) return;
+        const left = parseFloat(win.el.style.left) || 0;
+        const top = parseFloat(win.el.style.top) || 0;
+        const pos = clampPosition(left, top, win.el.offsetWidth, win.el.offsetHeight);
+        place(win.el, pos.left, pos.top);
+      });
+    }
+
+    function init() {
+      layer = $('#windows');
+      dock = $('.dock');
+      if (!layer || !dock) return;
+
+      dock.addEventListener('click', (event) => {
+        if (!isElement(event.target)) return;
+        const button = event.target.closest('.dock__item');
+        if (!button) return;
+        openApp(button.dataset.app);
+      });
+
+      let raf = 0;
+      const onResize = () => {
+        if (raf) return;
+        raf = window.requestAnimationFrame(() => {
+          raf = 0;
+          clampAll();
+        });
+      };
+      window.addEventListener('resize', onResize);
+      window.addEventListener('orientationchange', onResize);
+    }
+
+    return { init, openApp, closeWindow };
+  })();
+
+  /* ---------- boot ---------- */
+  function boot() {
+    Clock.init();
+    Theme.init();
+    Wallpaper.init();
+    Goal.apply(document);
+    Radio.init();
+    Notes.init();
+    WindowManager.init();
+  }
+
+  // This script sits at the end of <body>, so the DOM is already parsed even
+  // while readyState is still "loading" — boot right away to avoid any flash
+  // of the "--:--:--" clock placeholder.
+  if (document.getElementById('clock-time')) {
+    boot();
+  } else {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  }
+})();
+  </script>
+</body>
+</html>
