@@ -2173,16 +2173,13 @@ html[data-wallpaper="custom"] .bg__image { opacity: 1; }
   const Radio = (() => {
   const STATION = 'Dreamcore FM';
   const TRACKS = Object.freeze([
-    { title: '505', meta: 'music/505.mp3', src: 'music/505.mp3' },
-    { title: 'Bargad', meta: 'music/bargad.mp3', src: 'music/bargad.mp3' },
-    { title: 'Catwoman', meta: 'music/catwoman.mp3', src: 'music/catwoman.mp3' },
-    { title: 'Daft Punk', meta: 'music/daft-punk.mp3', src: 'music/daft-punk.mp3' },
-    { title: 'Departure Lane', meta: 'music/departure-lane.mp3', src: 'music/departure-lane.mp3' },
-    { title: 'Golden Brown', meta: 'music/golden-brown.mp3', src: 'music/golden-brown.mp3' }
-  ]);
-
-
-
+  { title: '505', meta: '505.mp3', src: '505.mp3' },
+  { title: 'Bargad', meta: 'bargad.mp3', src: 'bargad.mp3' },
+  { title: 'Catwoman', meta: 'catwoman.mp3', src: 'catwoman.mp3' },
+  { title: 'Daft Punk', meta: 'daft-punk.mp3', src: 'daft-punk.mp3' },
+  { title: 'Departure Lane', meta: 'departure-lane.mp3', src: 'departure-lane.mp3' },
+  { title: 'Golden Brown', meta: 'golden-brown.mp3', src: 'golden-brown.mp3' }
+]);
     const savedIndex = Number(store.get('fm-track', 0));
     let index = clamp(Number.isFinite(savedIndex) ? savedIndex : 0, 0, TRACKS.length - 1);
     let playing = false;
